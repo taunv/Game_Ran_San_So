@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Math Snake - Vick Edition</title>
+    <link rel="stylesheet" href="style_snake.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <div class="stats">
+                <div class="stat-item">ĐỘ DÀI: <span id="snake-len">10</span></div>
+                <div class="stat-item">ĐIỂM: <span id="score">0</span></div>
+            </div>
+            <img src="Vick.ico" alt="Vick" class="vick-logo">
+            <div class="controls">
+                <button id="btn-start" onclick="toggleGame()">BẮT ĐẦU</button>
+            </div>
+        </div>
+
+        <div id="game-area">
+            <canvas id="snakeCanvas"></canvas>
+            
+            <div id="overlay" class="overlay hidden">
+                <div class="modal">
+                    <h1 id="status-title">GAME OVER</h1>
+                    <p>Điểm của bạn:</p>
+                    <h2 id="final-score">0</h2>
+                    <button class="retry-btn" onclick="toggleGame()">CHƠI LẠI</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-controls">
+            <button class="dir-btn up" onclick="changeDir('up')">▲</button>
+            <div class="mid-ctrl">
+                <button class="dir-btn left" onclick="changeDir('left')">◀</button>
+                <button class="dir-btn right" onclick="changeDir('right')">▶</button>
+            </div>
+            <button class="dir-btn down" onclick="changeDir('down')">▼</button>
+        </div>
+    </div>
+
+    <audio id="snd-eat" src="pop_sum.mp3"></audio>
+    <audio id="snd-die" src="merge.mp3"></audio>
+    <audio id="snd-bg" src="bg_sum.mp3" loop></audio>
+
+    <script src="script_snake.js"></script>
+</body>
+</html>

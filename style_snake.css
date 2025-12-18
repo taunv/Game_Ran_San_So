@@ -1,0 +1,81 @@
+:root {
+    --bg: #1a1a2e;
+    --panel: #16213e;
+    --accent: #00d2ff;
+    --danger: #ff4757;
+    --success: #2ed573;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+
+body {
+    background-color: var(--bg);
+    color: white;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background: var(--panel);
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0f3460;
+}
+
+.vick-logo { width: 40px; height: 40px; border-radius: 50%; border: 2px solid white; }
+
+.stats { font-weight: 900; font-size: 0.8rem; }
+#snake-len { color: var(--accent); font-size: 1.2rem; }
+#score { color: #f1c40f; font-size: 1.2rem; }
+
+#btn-start {
+    background: var(--success);
+    border: none; color: white;
+    padding: 8px 15px; border-radius: 5px;
+    font-weight: bold; cursor: pointer;
+}
+
+#game-area { position: relative; flex-grow: 1; background: #000; }
+
+canvas { display: block; width: 100%; height: 100%; }
+
+.overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 10;
+}
+.hidden { display: none; }
+
+.modal {
+    background: white; color: #333; padding: 30px;
+    border-radius: 15px; text-align: center; width: 80%;
+}
+
+.retry-btn {
+    background: var(--accent); border: none; padding: 10px 20px;
+    color: white; border-radius: 50px; font-weight: bold; margin-top: 15px;
+}
+
+/* Điều khiển Mobile */
+.mobile-controls {
+    padding: 20px; background: var(--panel);
+    display: flex; flex-direction: column; align-items: center;
+}
+.dir-btn {
+    width: 60px; height: 50px; background: #34495e;
+    border: none; color: white; border-radius: 10px; font-size: 1.5rem;
+}
+.mid-ctrl { display: flex; gap: 40px; margin: 5px 0; }
